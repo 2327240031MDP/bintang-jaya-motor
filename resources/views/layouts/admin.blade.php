@@ -27,21 +27,23 @@
         <div class="row">
             <aside class="col-md-3 col-lg-2 mb-3">
                 <div class="list-group shadow-sm">
-                    <a href="{{ route('dashboard') }}" class="list-group-item list-group-item-action active">
+                    <a href="{{ route('dashboard') }}"
+                       class="list-group-item list-group-item-action {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                         Dashboard
                     </a>
+
                     <span class="list-group-item text-muted small fw-bold bg-light">OPERASIONAL</span>
-                    <a href="#" class="list-group-item list-group-item-action disabled">Inventaris Mobil (Fase 3)</a>
-                    <a href="#" class="list-group-item list-group-item-action disabled">Servis / Persiapan (Fase 3)</a>
-                    <a href="#" class="list-group-item list-group-item-action disabled">Mobil Keluar (Fase 3)</a>
+                    <a href="{{ route('mobil.index') }}"
+                       class="list-group-item list-group-item-action {{ request()->routeIs('mobil.*') ? 'active' : '' }}">
+                        Inventaris Mobil
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action disabled">Servis / Persiapan (3B)</a>
+                    <a href="#" class="list-group-item list-group-item-action disabled">Mobil Keluar (3B)</a>
                     <a href="#" class="list-group-item list-group-item-action disabled">Aging Stock (Fase 6)</a>
                     <a href="#" class="list-group-item list-group-item-action disabled">Minat & Penawaran (Fase 7)</a>
 
                     @if (auth()->user()->isPemilik())
                         <span class="list-group-item text-muted small fw-bold bg-light">KHUSUS PEMILIK</span>
-                        <a href="{{ route('tes.pemilik') }}" class="list-group-item list-group-item-action">
-                            Tes Akses Pemilik
-                        </a>
                         <a href="#" class="list-group-item list-group-item-action disabled">Laporan Operasional (Fase 8)</a>
                         <a href="#" class="list-group-item list-group-item-action disabled">Pengaturan Sistem (Fase 6)</a>
                         <a href="#" class="list-group-item list-group-item-action disabled">Kelola Akun (Fase 9)</a>
@@ -50,9 +52,35 @@
             </aside>
 
             <main class="col-md-9 col-lg-10">
+                @if (session('success'))
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ session('error') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0 ps-3">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 @yield('content')
             </main>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
