@@ -11,6 +11,9 @@
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="{{ route('dashboard') }}">Bintang Jaya Motor</a>
             <div class="d-flex align-items-center text-white gap-3">
+                <a href="{{ route('katalog.index') }}" target="_blank" class="btn btn-outline-info btn-sm">
+                    Lihat Katalog
+                </a>
                 <span class="small">
                     {{ auth()->user()->nama }}
                     <span class="badge bg-info text-dark text-uppercase">{{ auth()->user()->role }}</span>

@@ -1,30 +1,29 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MobilController;
 use App\Http\Controllers\MobilKeluarController;
 use App\Http\Controllers\PersiapanController;
 use Illuminate\Support\Facades\Route;
 
-// Sementara diarahkan ke login (nanti Fase 4 diganti Katalog Publik)
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+// === HALAMAN PUBLIK (TANPA LOGIN — WAJIB DI LUAR MIDDLEWARE AUTH) ===
+Route::get('/', [KatalogController::class, 'index'])->name('katalog.index');
+Route::get('/katalog/{mobil}', [KatalogController::class, 'show'])->name('katalog.show');
 
-// Halaman tamu (belum login)
+// === HALAMAN TAMU (BELUM LOGIN) ===
 Route::middleware('guest')->group(function () {
-    $login = LoginController::class;
-    Route::get('/login', [$login, 'showLoginForm'])->name('login');
-    Route::post('/login', [$login, 'login'])->name('login.proses');
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.proses');
 });
 
-// Halaman internal (wajib login & akun aktif)
+// === HALAMAN INTERNAL (WAJIB LOGIN & AKUN AKTIF) ===
 Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // === FASE 3A: INVENTARIS MOBIL ===
+    // Inventaris Mobil (Fase 3A)
     Route::get('/mobil', [MobilController::class, 'index'])->name('mobil.index');
     Route::get('/mobil/tambah', [MobilController::class, 'create'])->name('mobil.create');
     Route::post('/mobil', [MobilController::class, 'store'])->name('mobil.store');
@@ -35,7 +34,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('/mobil/{mobil}/foto', [MobilController::class, 'storeFoto'])->name('mobil.foto.store');
     Route::patch('/mobil/{mobil}/foto/{foto}/utama', [MobilController::class, 'setFotoUtama'])->name('mobil.foto.utama');
 
-    // === FASE 3B: SERVIS / PERSIAPAN MOBIL ===
+    // Servis / Persiapan Mobil (Fase 3B)
     Route::get('/persiapan', [PersiapanController::class, 'index'])->name('persiapan.index');
     Route::get('/persiapan/tambah', [PersiapanController::class, 'create'])->name('persiapan.create');
     Route::post('/persiapan', [PersiapanController::class, 'store'])->name('persiapan.store');
@@ -43,14 +42,14 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::patch('/persiapan/{persiapan}/selesai', [PersiapanController::class, 'selesai'])->name('persiapan.selesai');
     Route::post('/persiapan/{persiapan}/detail', [PersiapanController::class, 'storeDetail'])->name('persiapan.detail.store');
 
-    // === FASE 3B: MOBIL KELUAR ===
+    // Mobil Keluar (Fase 3B)
     Route::get('/mobil-keluar', [MobilKeluarController::class, 'index'])->name('mobil-keluar.index');
     Route::get('/mobil-keluar/tambah', [MobilKeluarController::class, 'create'])->name('mobil-keluar.create');
     Route::post('/mobil-keluar', [MobilKeluarController::class, 'store'])->name('mobil-keluar.store');
     Route::get('/mobil-keluar/{mobilKeluar}/edit', [MobilKeluarController::class, 'edit'])->name('mobil-keluar.edit');
     Route::put('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'update'])->name('mobil-keluar.update');
 
-    // === AREA KHUSUS PEMILIK (Hapus Data & Menu Manajemen) ===
+    // Area Khusus Pemilik (Hapus Data)
     Route::middleware('role:pemilik')->group(function () {
         Route::delete('/mobil/{mobil}', [MobilController::class, 'destroy'])->name('mobil.destroy');
         Route::delete('/mobil/{mobil}/foto/{foto}', [MobilController::class, 'destroyFoto'])->name('mobil.foto.destroy');

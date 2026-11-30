@@ -54,6 +54,9 @@
 
                             <button type="submit" class="btn btn-primary w-100">Masuk</button>
                         </form>
+                        <a href="{{ route('katalog.index') }}" class="d-block text-center small mt-3 text-decoration-none">
+                            ← Kembali ke Katalog Mobil
+                        </a>
                     </div>
                 </div>
             </div>
