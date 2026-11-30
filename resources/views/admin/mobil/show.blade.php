@@ -9,6 +9,14 @@
         <small class="text-muted">Nopol: {{ $mobil->nopol ?? 'Belum dicatat' }}</small>
     </div>
     <div class="d-flex gap-2">
+        @if ($mobil->status->kode !== 'terjual')
+            <a href="{{ route('persiapan.create', ['mobil_id' => $mobil->id]) }}" class="btn btn-outline-warning text-dark">
+                + Servis
+            </a>
+            <a href="{{ route('mobil-keluar.create', ['mobil_id' => $mobil->id]) }}" class="btn btn-outline-success">
+                Catat Terjual
+            </a>
+        @endif
         <a href="{{ route('mobil.edit', $mobil) }}" class="btn btn-outline-secondary">Edit Data</a>
         <a href="{{ route('mobil.index') }}" class="btn btn-dark">Kembali</a>
     </div>
@@ -77,6 +85,45 @@
                 </form>
             </div>
         </div>
+        <div class="card shadow-sm border-0 mt-3">
+            <div class="card-header bg-white fw-bold">Riwayat Servis / Persiapan</div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @forelse ($mobil->persiapan as $p)
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">
+                                    {{ $p->tanggal_mulai->format('d/m/Y') }}
+                                    — {{ $p->tanggal_selesai ? $p->tanggal_selesai->format('d/m/Y') : 'Sekarang' }}
+                                    <span class="badge {{ $p->status_persiapan === 'selesai' ? 'bg-success' : 'bg-warning text-dark' }}">
+                                        {{ ucfirst($p->status_persiapan) }}
+                                    </span>
+                                </div>
+                                <small class="text-muted">
+                                    {{ $p->detail->pluck('jenis_tindakan')->join(', ') ?: ($p->catatan ?? 'Belum ada rincian tindakan') }}
+                                </small>
+                            </div>
+                            <a href="{{ route('persiapan.show', $p) }}" class="btn btn-sm btn-outline-primary">Detail</a>
+                        </li>
+                    @empty
+                        <li class="list-group-item text-muted small">Belum ada riwayat servis/persiapan.</li>
+                    @endforelse
+                </ul>
+            </div>
+        </div>
+
+        @if ($mobil->mobilKeluar)
+            <div class="card shadow-sm border-0 mt-3 border-start border-4 border-primary">
+                <div class="card-header bg-white fw-bold">Informasi Mobil Keluar (Terjual)</div>
+                <div class="card-body">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr><th width="35%">Tanggal Keluar</th><td>{{ $mobil->mobilKeluar->tanggal_keluar->format('d M Y') }}</td></tr>
+                        <tr><th>Pembeli</th><td>{{ $mobil->mobilKeluar->pelanggan->nama }} ({{ $mobil->mobilKeluar->pelanggan->no_hp }})</td></tr>
+                        <tr><th>Catatan</th><td>{{ $mobil->mobilKeluar->catatan ?? '-' }}</td></tr>
+                    </table>
+                </div>
+            </div>
+        @endif
     </div>
 
     {{-- Kanan: Ubah Status & Histori --}}

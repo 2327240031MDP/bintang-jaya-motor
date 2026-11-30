@@ -37,8 +37,14 @@
                        class="list-group-item list-group-item-action {{ request()->routeIs('mobil.*') ? 'active' : '' }}">
                         Inventaris Mobil
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action disabled">Servis / Persiapan (3B)</a>
-                    <a href="#" class="list-group-item list-group-item-action disabled">Mobil Keluar (3B)</a>
+                    <a href="{{ route('persiapan.index') }}"
+                    class="list-group-item list-group-item-action {{ request()->routeIs('persiapan.*') ? 'active' : '' }}">
+                        Servis / Persiapan
+                    </a>
+                    <a href="{{ route('mobil-keluar.index') }}"
+                    class="list-group-item list-group-item-action {{ request()->routeIs('mobil-keluar.*') ? 'active' : '' }}">
+                        Mobil Keluar
+                    </a>
                     <a href="#" class="list-group-item list-group-item-action disabled">Aging Stock (Fase 6)</a>
                     <a href="#" class="list-group-item list-group-item-action disabled">Minat & Penawaran (Fase 7)</a>
 
