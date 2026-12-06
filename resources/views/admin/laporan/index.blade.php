@@ -120,11 +120,11 @@
 <div class="row g-3 mb-4">
     <div class="col-lg-6">
         <div class="card shadow-sm border-0 h-100">
-            <div class="card-header bg-white fw-bold">2. Ringkasan Operasional Periode Terpilih</div>
+            <div class="card-header bg-white fw-bold">2. Ringkasan Operasional &amp; Durasi Siklus (Periode Terpilih)</div>
             <div class="card-body">
                 <table class="table table-sm table-borderless mb-0">
                     <tr>
-                        <th width="60%">Jumlah Mobil Masuk</th>
+                        <th width="65%">Jumlah Mobil Masuk</th>
                         <td class="text-end fw-bold">{{ $laporan['ringkasan_periode']['mobil_masuk'] }} unit</td>
                     </tr>
                     <tr>
@@ -134,6 +134,14 @@
                     <tr>
                         <th>Jumlah Mobil Keluar (Terjual)</th>
                         <td class="text-end fw-bold text-primary">{{ $laporan['ringkasan_periode']['mobil_terjual'] }} unit</td>
+                    </tr>
+                    <tr>
+                        <th>Rata-rata Durasi Servis / Persiapan</th>
+                        <td class="text-end fw-bold">{{ $laporan['ringkasan_periode']['rata_rata_durasi_servis'] }} hari</td>
+                    </tr>
+                    <tr>
+                        <th>Rata-rata Waktu Masuk hingga Siap Dipasarkan</th>
+                        <td class="text-end fw-bold">{{ $laporan['ringkasan_periode']['rata_rata_masuk_ke_siap'] }} hari</td>
                     </tr>
                     <tr>
                         <th>Rata-rata Lama Terjual (Sejak Siap Dipasarkan)</th>
