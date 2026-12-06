@@ -4,6 +4,7 @@ use App\Http\Controllers\AgingStockController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FormulirController;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MobilController;
 use App\Http\Controllers\MobilKeluarController;
@@ -73,7 +74,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     // === FASE 6: PANTAU AGING STOCK ===
     Route::get('/aging-stock', [AgingStockController::class, 'index'])->name('aging-stock.index');
 
-    // === FASE 7: DATA MINAT & PENAWARAN (Pemilik & Karyawan) ===
+    // === FASE 7: DATA MINAT & PENAWARAN ===
     Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
     Route::get('/pengajuan/{pengajuan}', [PengajuanController::class, 'show'])->name('pengajuan.show');
     Route::patch('/pengajuan/{pengajuan}/status', [PengajuanController::class, 'updateStatus'])->name('pengajuan.updateStatus');
@@ -87,9 +88,10 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::delete('/persiapan/{persiapan}/detail/{detail}', [PersiapanController::class, 'destroyDetail'])->name('persiapan.detail.destroy');
 
         Route::delete('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'destroy'])->name('mobil-keluar.destroy');
-
-        // Hapus data pengajuan khusus Pemilik
         Route::delete('/pengajuan/{pengajuan}', [PengajuanController::class, 'destroy'])->name('pengajuan.destroy');
+
+        // === FASE 8: LAPORAN OPERASIONAL NON-FINANSIAL ===
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 
         // Pengaturan Sistem
         Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
