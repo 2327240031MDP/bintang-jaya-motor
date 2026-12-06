@@ -67,13 +67,16 @@
     </div>
 
     <div class="col-md-6">
-        <div class="card shadow-sm border-0 h-100">
+        <div class="card shadow-sm border-0 {{ $pengajuanBaru > 0 ? 'border-start border-4 border-primary' : '' }} h-100">
             <div class="card-body d-flex justify-content-between align-items-center">
                 <div>
                     <div class="small text-muted">Pengajuan Minat &amp; Penawaran (Status Baru)</div>
                     <div class="fs-3 fw-bold text-primary">{{ $pengajuanBaru }} Pengajuan</div>
-                    <small class="text-muted">Akan dikelola di menu Minat &amp; Penawaran (Fase 7)</small>
+                    <small class="text-muted">Menunggu tindak lanjut tim showroom</small>
                 </div>
+                <a href="{{ route('pengajuan.index', ['status' => 'baru']) }}" class="btn btn-sm btn-outline-primary">
+                    Kelola Pengajuan
+                </a>
             </div>
         </div>
     </div>

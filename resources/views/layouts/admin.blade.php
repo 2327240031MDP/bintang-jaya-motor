@@ -52,7 +52,10 @@
                        class="list-group-item list-group-item-action {{ request()->routeIs('aging-stock.*') ? 'active' : '' }}">
                         Aging Stock
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action disabled">Minat & Penawaran (Fase 7)</a>
+                    <a href="{{ route('pengajuan.index') }}"
+                       class="list-group-item list-group-item-action {{ request()->routeIs('pengajuan.*') ? 'active' : '' }}">
+                        Minat &amp; Penawaran
+                    </a>
 
                     @if (auth()->user()->isPemilik())
                         <span class="list-group-item text-muted small fw-bold bg-light">KHUSUS PEMILIK</span>

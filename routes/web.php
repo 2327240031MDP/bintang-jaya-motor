@@ -7,6 +7,7 @@ use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MobilController;
 use App\Http\Controllers\MobilKeluarController;
+use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PersiapanController;
 use Illuminate\Support\Facades\Route;
@@ -69,8 +70,13 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::get('/mobil-keluar/{mobilKeluar}/edit', [MobilKeluarController::class, 'edit'])->name('mobil-keluar.edit');
     Route::put('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'update'])->name('mobil-keluar.update');
 
-    // === FASE 6: PANTAU AGING STOCK (Pemilik & Karyawan) ===
+    // === FASE 6: PANTAU AGING STOCK ===
     Route::get('/aging-stock', [AgingStockController::class, 'index'])->name('aging-stock.index');
+
+    // === FASE 7: DATA MINAT & PENAWARAN (Pemilik & Karyawan) ===
+    Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
+    Route::get('/pengajuan/{pengajuan}', [PengajuanController::class, 'show'])->name('pengajuan.show');
+    Route::patch('/pengajuan/{pengajuan}/status', [PengajuanController::class, 'updateStatus'])->name('pengajuan.updateStatus');
 
     // === AREA KHUSUS PEMILIK ===
     Route::middleware('role:pemilik')->group(function () {
@@ -82,7 +88,10 @@ Route::middleware(['auth', 'aktif'])->group(function () {
 
         Route::delete('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'destroy'])->name('mobil-keluar.destroy');
 
-        // === FASE 6: PENGATURAN SISTEM (Khusus Pemilik) ===
+        // Hapus data pengajuan khusus Pemilik
+        Route::delete('/pengajuan/{pengajuan}', [PengajuanController::class, 'destroy'])->name('pengajuan.destroy');
+
+        // Pengaturan Sistem
         Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
         Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
     });
