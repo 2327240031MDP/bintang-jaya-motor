@@ -6,6 +6,7 @@ use App\Http\Controllers\FormulirController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\MobilController;
 use App\Http\Controllers\MobilKeluarController;
 use App\Http\Controllers\PengajuanController;
@@ -93,6 +94,15 @@ Route::middleware(['auth', 'aktif'])->group(function () {
 
         // === FASE 8: LAPORAN OPERASIONAL NON-FINANSIAL ===
         Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+
+        // === FINISHING: DATA MASTER (MEREK & KATEGORI) ===
+        Route::get('/master-data', [MasterDataController::class, 'index'])->name('master.index');
+        Route::post('/master-data/merek', [MasterDataController::class, 'storeMerek'])->name('master.merek.store');
+        Route::put('/master-data/merek/{merek}', [MasterDataController::class, 'updateMerek'])->name('master.merek.update');
+        Route::delete('/master-data/merek/{merek}', [MasterDataController::class, 'destroyMerek'])->name('master.merek.destroy');
+        Route::post('/master-data/kategori', [MasterDataController::class, 'storeKategori'])->name('master.kategori.store');
+        Route::put('/master-data/kategori/{kategori}', [MasterDataController::class, 'updateKategori'])->name('master.kategori.update');
+        Route::delete('/master-data/kategori/{kategori}', [MasterDataController::class, 'destroyKategori'])->name('master.kategori.destroy');
 
         // === FASE 6: PENGATURAN SISTEM ===
         Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');

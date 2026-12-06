@@ -64,6 +64,10 @@
                            class="list-group-item list-group-item-action {{ request()->routeIs('laporan.*') ? 'active' : '' }}">
                             Laporan Operasional
                         </a>
+                        <a href="{{ route('master.index') }}"
+                           class="list-group-item list-group-item-action {{ request()->routeIs('master.*') ? 'active' : '' }}">
+                            Data Master
+                        </a>
                         <a href="{{ route('pengaturan.edit') }}"
                            class="list-group-item list-group-item-action {{ request()->routeIs('pengaturan.*') ? 'active' : '' }}">
                             Pengaturan Sistem
