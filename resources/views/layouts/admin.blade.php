@@ -68,7 +68,10 @@
                            class="list-group-item list-group-item-action {{ request()->routeIs('pengaturan.*') ? 'active' : '' }}">
                             Pengaturan Sistem
                         </a>
-                        <a href="#" class="list-group-item list-group-item-action disabled">Kelola Akun (Fase 9)</a>
+                        <a href="{{ route('users.index') }}"
+                           class="list-group-item list-group-item-action {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                            Kelola Akun
+                        </a>
                     @endif
                 </div>
             </aside>
@@ -104,5 +107,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>

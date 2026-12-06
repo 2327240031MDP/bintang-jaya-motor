@@ -11,6 +11,7 @@ use App\Http\Controllers\MobilKeluarController;
 use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PersiapanController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // === FASE 4 & 5: HALAMAN PUBLIK (TANPA LOGIN) ===
@@ -93,8 +94,16 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         // === FASE 8: LAPORAN OPERASIONAL NON-FINANSIAL ===
         Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 
-        // Pengaturan Sistem
+        // === FASE 6: PENGATURAN SISTEM ===
         Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
         Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
+
+        // === FASE 9: KELOLA AKUN PENGGUNA ===
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::get('/users/tambah', [UserController::class, 'create'])->name('users.create');
+        Route::post('/users', [UserController::class, 'store'])->name('users.store');
+        Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+        Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
+        Route::patch('/users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggleActive');
     });
 });
