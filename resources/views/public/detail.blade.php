@@ -26,10 +26,10 @@
                     <img id="fotoUtamaPreview"
                          src="{{ asset('storage/' . $fotoUtama->path_foto) }}"
                          alt="{{ $mobil->merek->nama_merek }} {{ $mobil->tipe }}"
-                         class="w-100 object-fit-cover" style="height: 420px;">
+                         class="w-100 object-fit-cover" style="height: 430px;">
                 @else
                     <div class="bg-secondary-subtle text-muted d-flex align-items-center justify-content-center"
-                         style="height: 420px;">
+                         style="height: 430px;">
                         Foto Kendaraan Belum Tersedia
                     </div>
                 @endif
@@ -42,7 +42,7 @@
                             <img src="{{ asset('storage/' . $foto->path_foto) }}"
                                  alt="Foto {{ $loop->iteration }}"
                                  class="img-fluid rounded border border-2 thumb-foto {{ $foto->id === $fotoUtama->id ? 'active' : '' }}"
-                                 style="height: 70px; width: 100%; object-fit: cover;"
+                                 style="height: 72px; width: 100%; object-fit: cover;"
                                  onclick="gantiFotoUtama(this)">
                         </div>
                     @endforeach
@@ -50,7 +50,7 @@
             @endif
         </div>
 
-        {{-- Kolom Kanan: Info, Harga, Spesifikasi, & CTA --}}
+        {{-- Kolom Kanan: Info Utama, Spesifikasi, Deskripsi, & Tombol CTA --}}
         <div class="col-lg-5">
             <div class="card shadow-sm border-0 mb-3">
                 <div class="card-body">
@@ -93,12 +93,15 @@
                         <p class="small text-muted mb-3">{{ $mobil->deskripsi }}</p>
                     @endif
 
-                    {{-- Area CTA: Akan disambungkan ke Form Minat Beli di Fase 5 --}}
+                    <div class="p-3 bg-light border rounded small text-muted mb-3">
+                        <div class="fw-semibold text-dark mb-1">Informasi Layanan Showroom</div>
+                        <div>{{ $infoJamLayanan['keterangan'] }}</div>
+                    </div>
+
                     <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-success btn-lg fw-semibold" disabled
-                                title="Akan diaktifkan pada Fase 5">
-                            Ajukan Minat Beli via WhatsApp (Fase 5)
-                        </button>
+                        <a href="{{ route('formulir.minat.create', $mobil) }}" class="btn btn-success btn-lg fw-semibold">
+                            Ajukan Minat Beli via WhatsApp
+                        </a>
                         <a href="{{ route('katalog.index') }}" class="btn btn-outline-secondary">
                             Kembali ke Katalog
                         </a>

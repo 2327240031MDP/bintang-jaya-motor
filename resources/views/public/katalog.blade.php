@@ -14,11 +14,9 @@
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                {{-- Tombol ini akan diaktifkan menuju Formulir Penawaran Jual pada Fase 5 --}}
-                <button type="button" class="btn btn-light fw-semibold" disabled
-                        title="Akan diaktifkan pada Fase 5">
-                    Ingin Menjual Mobil? (Fase 5)
-                </button>
+                <a href="{{ route('formulir.penawaran.create') }}" class="btn btn-light fw-semibold">
+                    Ingin Menjual Mobil? Ajukan Penawaran
+                </a>
             </div>
         </div>
     </div>

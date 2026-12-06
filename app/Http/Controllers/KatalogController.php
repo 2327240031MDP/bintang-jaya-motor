@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\KategoriMobil;
 use App\Models\Merek;
 use App\Models\Mobil;
+use App\Services\WhatsAppService;
 use Illuminate\Http\Request;
 
 class KatalogController extends Controller
@@ -15,7 +16,6 @@ class KatalogController extends Controller
 
         $query = (clone $baseQuery)->with(['merek', 'kategori', 'fotoUtama', 'foto']);
 
-        // Pencarian kata kunci (tipe, merek, warna, deskripsi)
         if ($request->filled('q')) {
             $keyword = $request->q;
             $query->where(function ($q) use ($keyword) {
@@ -26,7 +26,6 @@ class KatalogController extends Controller
             });
         }
 
-        // Filter Merek, Kategori, dan Tahun
         if ($request->filled('merek_id')) {
             $query->where('merek_id', $request->merek_id);
         }
@@ -37,7 +36,6 @@ class KatalogController extends Controller
             $query->where('tahun', $request->tahun);
         }
 
-        // Pengurutan katalog
         switch ($request->input('urut', 'terbaru')) {
             case 'harga_asc':
                 $query->orderByRaw('harga_jual IS NULL, harga_jual ASC');
@@ -57,7 +55,6 @@ class KatalogController extends Controller
         $mereks = Merek::orderBy('nama_merek')->get();
         $kategoris = KategoriMobil::orderBy('nama_kategori')->get();
 
-        // Daftar tahun unik dari mobil yang tersedia untuk dropdown filter
         $daftarTahun = (clone $baseQuery)
             ->select('tahun')
             ->distinct()
@@ -67,16 +64,14 @@ class KatalogController extends Controller
         return view('public.katalog', compact('daftarMobil', 'mereks', 'kategoris', 'daftarTahun'));
     }
 
-    public function show(Mobil $mobil)
+    public function show(Mobil $mobil, WhatsAppService $whatsAppService)
     {
         $mobil->load(['merek', 'kategori', 'status', 'foto']);
 
-        // Cegah akses publik ke mobil yang belum siap dipasarkan atau sudah terjual
         if (! $mobil->status || $mobil->status->kode !== 'siap_dipasarkan') {
             abort(404);
         }
 
-        // Rekomendasi 3 mobil siap dipasarkan lainnya
         $mobilLainnya = Mobil::with(['merek', 'fotoUtama', 'foto'])
             ->where('id', '!=', $mobil->id)
             ->whereHas('status', fn ($q) => $q->where('kode', 'siap_dipasarkan'))
@@ -84,6 +79,8 @@ class KatalogController extends Controller
             ->take(3)
             ->get();
 
-        return view('public.detail', compact('mobil', 'mobilLainnya'));
+        $infoJamLayanan = $whatsAppService->cekJamLayanan();
+
+        return view('public.detail', compact('mobil', 'mobilLainnya', 'infoJamLayanan'));
     }
 }

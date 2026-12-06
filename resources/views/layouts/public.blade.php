@@ -42,6 +42,12 @@
                             Katalog Mobil
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('formulir.penawaran.*') ? 'active' : '' }}"
+                           href="{{ route('formulir.penawaran.create') }}">
+                            Tawarkan Mobil Anda
+                        </a>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center gap-2">
                     @auth
