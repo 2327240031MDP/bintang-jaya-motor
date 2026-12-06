@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\AgingStockController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FormulirController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MobilController;
 use App\Http\Controllers\MobilKeluarController;
+use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PersiapanController;
 use Illuminate\Support\Facades\Route;
 
@@ -67,6 +69,9 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::get('/mobil-keluar/{mobilKeluar}/edit', [MobilKeluarController::class, 'edit'])->name('mobil-keluar.edit');
     Route::put('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'update'])->name('mobil-keluar.update');
 
+    // === FASE 6: PANTAU AGING STOCK (Pemilik & Karyawan) ===
+    Route::get('/aging-stock', [AgingStockController::class, 'index'])->name('aging-stock.index');
+
     // === AREA KHUSUS PEMILIK ===
     Route::middleware('role:pemilik')->group(function () {
         Route::delete('/mobil/{mobil}', [MobilController::class, 'destroy'])->name('mobil.destroy');
@@ -76,5 +81,9 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::delete('/persiapan/{persiapan}/detail/{detail}', [PersiapanController::class, 'destroyDetail'])->name('persiapan.detail.destroy');
 
         Route::delete('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'destroy'])->name('mobil-keluar.destroy');
+
+        // === FASE 6: PENGATURAN SISTEM (Khusus Pemilik) ===
+        Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
+        Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
     });
 });

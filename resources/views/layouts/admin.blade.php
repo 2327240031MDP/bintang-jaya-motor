@@ -41,20 +41,26 @@
                         Inventaris Mobil
                     </a>
                     <a href="{{ route('persiapan.index') }}"
-                    class="list-group-item list-group-item-action {{ request()->routeIs('persiapan.*') ? 'active' : '' }}">
+                       class="list-group-item list-group-item-action {{ request()->routeIs('persiapan.*') ? 'active' : '' }}">
                         Servis / Persiapan
                     </a>
                     <a href="{{ route('mobil-keluar.index') }}"
-                    class="list-group-item list-group-item-action {{ request()->routeIs('mobil-keluar.*') ? 'active' : '' }}">
+                       class="list-group-item list-group-item-action {{ request()->routeIs('mobil-keluar.*') ? 'active' : '' }}">
                         Mobil Keluar
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action disabled">Aging Stock (Fase 6)</a>
+                    <a href="{{ route('aging-stock.index') }}"
+                       class="list-group-item list-group-item-action {{ request()->routeIs('aging-stock.*') ? 'active' : '' }}">
+                        Aging Stock
+                    </a>
                     <a href="#" class="list-group-item list-group-item-action disabled">Minat & Penawaran (Fase 7)</a>
 
                     @if (auth()->user()->isPemilik())
                         <span class="list-group-item text-muted small fw-bold bg-light">KHUSUS PEMILIK</span>
                         <a href="#" class="list-group-item list-group-item-action disabled">Laporan Operasional (Fase 8)</a>
-                        <a href="#" class="list-group-item list-group-item-action disabled">Pengaturan Sistem (Fase 6)</a>
+                        <a href="{{ route('pengaturan.edit') }}"
+                           class="list-group-item list-group-item-action {{ request()->routeIs('pengaturan.*') ? 'active' : '' }}">
+                            Pengaturan Sistem
+                        </a>
                         <a href="#" class="list-group-item list-group-item-action disabled">Kelola Akun (Fase 9)</a>
                     @endif
                 </div>
