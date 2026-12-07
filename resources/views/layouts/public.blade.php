@@ -74,6 +74,16 @@
         .footer-bjm {
             background-color: var(--bjm-navy);
             color: #cbd5e1;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.15s ease;
+        }
+        .footer-link:hover {
+            color: #ffffff;
         }
     </style>
     @stack('styles')
@@ -131,29 +141,100 @@
         @yield('content')
     </main>
 
-    <footer class="footer-bjm py-4 mt-5">
+    <footer class="footer-bjm pt-5 pb-4 mt-5">
         <div class="container">
-            <div class="row g-3 align-items-center">
-                <div class="col-md-7">
-                    <div class="fw-bold text-white mb-1">Showroom Bintang Jaya Motor</div>
-                    <p class="small mb-1 text-secondary">
-                        <i class="bi bi-geo-alt me-1"></i>
-                        Jl. Taman Siswa, 20 Ilir D. I, Kec. Ilir Timur I, Kota Palembang (Sebelah Lapangan Hatta)
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                {{-- Kolom 1: Profil Singkat --}}
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="bg-primary text-white rounded-2 d-inline-flex align-items-center justify-content-center"
+                              style="width: 30px; height: 30px;">
+                            <i class="bi bi-car-front-fill"></i>
+                        </span>
+                        <span class="fw-bold text-white fs-5">Bintang Jaya Motor</span>
+                    </div>
+                    <p class="small text-secondary mb-3" style="line-height: 1.65;">
+                        Showroom jual beli mobil bekas di Kota Palembang yang beroperasi sejak 2011.
+                        Setiap unit melalui tahap pemeriksaan dan persiapan sebelum siap dipasarkan.
                     </p>
-                    <p class="small mb-0 text-secondary">
-                        <i class="bi bi-clock me-1"></i>
-                        Jam Operasional: Senin – Sabtu, 08.00 – 17.00 WIB
-                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (! empty($footerInfo['wa_umum_url']))
+                            <a href="{{ $footerInfo['wa_umum_url'] }}" target="_blank" rel="noopener"
+                               class="btn btn-success btn-sm px-3">
+                                <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp
+                            </a>
+                        @endif
+                        <a href="https://maps.app.goo.gl/e7JgpJ7GqUN1WwTT9" target="_blank" rel="noopener"
+                           class="btn btn-outline-light btn-sm px-3">
+                            <i class="bi bi-map me-1"></i> Google Maps
+                        </a>
+                    </div>
                 </div>
-                <div class="col-md-5 text-md-end d-flex flex-wrap justify-content-md-end gap-2">
-                    <a href="{{ route('tentang') }}" class="btn btn-outline-light btn-sm px-3">
-                        <i class="bi bi-info-circle me-1"></i> Tentang &amp; Kontak
-                    </a>
-                    <a href="https://maps.app.goo.gl/e7JgpJ7GqUN1WwTT9" target="_blank" rel="noopener"
-                       class="btn btn-outline-light btn-sm px-3">
-                        <i class="bi bi-map me-1"></i> Google Maps
-                    </a>
+
+                {{-- Kolom 2: Navigasi Publik --}}
+                <div class="col-6 col-lg-3 offset-lg-1">
+                    <h6 class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing: 0.05em;">
+                        Navigasi
+                    </h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li>
+                            <a href="{{ route('katalog.index') }}" class="footer-link">
+                                <i class="bi bi-chevron-right small me-1"></i>Katalog Mobil
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('formulir.penawaran.create') }}" class="footer-link">
+                                <i class="bi bi-chevron-right small me-1"></i>Tawarkan Mobil Anda
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('tentang') }}" class="footer-link">
+                                <i class="bi bi-chevron-right small me-1"></i>Tentang &amp; Hubungi Kami
+                            </a>
+                        </li>
+                    </ul>
                 </div>
+
+                {{-- Kolom 3: Lokasi & Jam Operasional Dinamis --}}
+                <div class="col-6 col-lg-4">
+                    <h6 class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing: 0.05em;">
+                        Lokasi &amp; Jam Layanan
+                    </h6>
+                    <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-0">
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-geo-alt-fill text-primary mt-1"></i>
+                            <span>
+                                Jl. Taman Siswa, 20 Ilir D. I, Kec. Ilir Timur I, Kota Palembang
+                                (Sebelah Lapangan Hatta)
+                            </span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-clock-fill text-primary mt-1"></i>
+                            <div>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <span class="text-light">
+                                        Senin – Sabtu, {{ $footerInfo['jam_buka'] }} – {{ $footerInfo['jam_tutup'] }} WIB
+                                    </span>
+                                    @if ($footerInfo['dalam_jam_layanan'])
+                                        <span class="badge bg-success-subtle text-success" style="font-size: 0.68rem;">Buka</span>
+                                    @else
+                                        <span class="badge bg-warning-subtle text-warning-emphasis" style="font-size: 0.68rem;">Tutup</span>
+                                    @endif
+                                </div>
+                                <div class="text-secondary" style="font-size: 0.78rem;">Minggu: Tutup</div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <i class="bi bi-whatsapp text-success"></i>
+                            <span class="text-light">{{ $footerInfo['nomor_wa_tampil'] }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+                <div>&copy; {{ date('Y') }} Showroom Bintang Jaya Motor Palembang.</div>
+                <div>Showroom Jual Beli Mobil Bekas Palembang</div>
             </div>
         </div>
     </footer>
