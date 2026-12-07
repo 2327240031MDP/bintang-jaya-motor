@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="mb-0">Servis & Persiapan Mobil</h4>
+    <h4 class="mb-0">Servis &amp; Persiapan Mobil</h4>
     <a href="{{ route('persiapan.create') }}" class="btn btn-primary">+ Catat Servis / Persiapan</a>
 </div>
 
@@ -39,7 +39,8 @@
                     <th>Tgl Mulai</th>
                     <th>Tgl Selesai</th>
                     <th>Durasi</th>
-                    <th>Jml Tindakan</th>
+                    <th>Tindakan</th>
+                    <th>Est. Biaya</th>
                     <th>Status</th>
                     <th>Dicatat Oleh</th>
                     <th class="text-end">Aksi</th>
@@ -47,6 +48,10 @@
             </thead>
             <tbody>
                 @forelse ($daftarPersiapan as $item)
+                    @php
+                        $adaBiayaItem = $item->detail->whereNotNull('biaya')->isNotEmpty();
+                        $totalBiayaItem = $item->detail->sum('biaya');
+                    @endphp
                     <tr>
                         <td>
                             <a href="{{ route('mobil.show', $item->mobil) }}" class="fw-semibold text-decoration-none">
@@ -58,12 +63,15 @@
                         <td>{{ $item->tanggal_selesai ? $item->tanggal_selesai->format('d/m/Y') : '-' }}</td>
                         <td>
                             @if ($item->tanggal_selesai)
-                                {{ $item->tanggal_mulai->diffInDays($item->tanggal_selesai) }} hari
+                                {{ (int) $item->tanggal_mulai->diffInDays($item->tanggal_selesai) }} hari
                             @else
-                                {{ $item->tanggal_mulai->diffInDays(now()) }} hari (berjalan)
+                                {{ (int) $item->tanggal_mulai->diffInDays(now()) }} hari (berjalan)
                             @endif
                         </td>
                         <td>{{ $item->detail->count() }} item</td>
+                        <td class="text-nowrap">
+                            {{ $adaBiayaItem ? 'Rp ' . number_format($totalBiayaItem, 0, ',', '.') : '-' }}
+                        </td>
                         <td>
                             @if ($item->status_persiapan === 'selesai')
                                 <span class="badge bg-success">Selesai</span>
@@ -72,7 +80,7 @@
                             @endif
                         </td>
                         <td>{{ $item->user->nama ?? '-' }}</td>
-                        <td class="text-end">
+                        <td class="text-end text-nowrap">
                             <a href="{{ route('persiapan.show', $item) }}" class="btn btn-sm btn-outline-primary">Kelola</a>
                             @if (auth()->user()->isPemilik())
                                 <form action="{{ route('persiapan.destroy', $item) }}" method="POST" class="d-inline"
@@ -86,7 +94,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="8" class="text-center text-muted py-4">Belum ada data servis/persiapan mobil.</td>
+                        <td colspan="9" class="text-center text-muted py-4">Belum ada data servis/persiapan mobil.</td>
                     </tr>
                 @endforelse
             </tbody>

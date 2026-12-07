@@ -20,56 +20,93 @@
     {{-- Kiri: Daftar Detail Tindakan --}}
     <div class="col-lg-7">
         <div class="card shadow-sm border-0 mb-3">
-            <div class="card-header bg-white fw-bold">Rincian Tindakan Servis / Perapian (Non-Finansial)</div>
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Rincian Tindakan Servis / Perapian</span>
+                @if ($adaBiaya)
+                    <span class="badge bg-primary-subtle text-primary">
+                        Est. Total: Rp {{ number_format($totalBiaya, 0, ',', '.') }}
+                    </span>
+                @endif
+            </div>
             <div class="card-body">
-                <table class="table table-sm table-hover align-middle mb-3">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Jenis Tindakan</th>
-                            <th>Keterangan</th>
-                            @if (auth()->user()->isPemilik())
-                                <th class="text-end">Aksi</th>
-                            @endif
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($persiapan->detail as $detail)
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-3">
+                        <thead class="table-light">
                             <tr>
-                                <td class="fw-semibold">{{ $detail->jenis_tindakan }}</td>
-                                <td>{{ $detail->keterangan ?? '-' }}</td>
+                                <th>Jenis Tindakan</th>
+                                <th>Keterangan</th>
+                                <th class="text-end">Biaya (Rp)</th>
                                 @if (auth()->user()->isPemilik())
-                                    <td class="text-end">
-                                        <form action="{{ route('persiapan.detail.destroy', [$persiapan, $detail]) }}"
-                                              method="POST" onsubmit="return confirm('Hapus item tindakan ini?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="btn btn-sm btn-outline-danger py-0">Hapus</button>
-                                        </form>
-                                    </td>
+                                    <th class="text-end">Aksi</th>
                                 @endif
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="3" class="text-center text-muted small py-3">Belum ada rincian tindakan yang dicatat.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @forelse ($persiapan->detail as $detail)
+                                <tr>
+                                    <td class="fw-semibold">{{ $detail->jenis_tindakan }}</td>
+                                    <td>{{ $detail->keterangan ?? '-' }}</td>
+                                    <td class="text-end text-nowrap">
+                                        {{ ! is_null($detail->biaya) ? 'Rp ' . number_format($detail->biaya, 0, ',', '.') : '-' }}
+                                    </td>
+                                    @if (auth()->user()->isPemilik())
+                                        <td class="text-end">
+                                            <form action="{{ route('persiapan.detail.destroy', [$persiapan, $detail]) }}"
+                                                  method="POST" onsubmit="return confirm('Hapus item tindakan ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="btn btn-sm btn-outline-danger py-0">Hapus</button>
+                                            </form>
+                                        </td>
+                                    @endif
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="{{ auth()->user()->isPemilik() ? 4 : 3 }}" class="text-center text-muted small py-3">
+                                        Belum ada rincian tindakan yang dicatat.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                        @if ($persiapan->detail->isNotEmpty())
+                            <tfoot class="table-light">
+                                <tr>
+                                    <th colspan="2" class="text-end">Total Estimasi Biaya Sesi Ini</th>
+                                    <th class="text-end text-primary text-nowrap">
+                                        {{ $adaBiaya ? 'Rp ' . number_format($totalBiaya, 0, ',', '.') : '-' }}
+                                    </th>
+                                    @if (auth()->user()->isPemilik())
+                                        <th></th>
+                                    @endif
+                                </tr>
+                            </tfoot>
+                        @endif
+                    </table>
+                </div>
 
                 <form action="{{ route('persiapan.detail.store', $persiapan) }}" method="POST" class="row g-2">
                     @csrf
-                    <div class="col-md-5">
+                    <div class="col-md-4">
                         <input type="text" name="jenis_tindakan" class="form-control form-control-sm"
                                placeholder="Jenis tindakan (mis: Salon Interior)" required>
                     </div>
-                    <div class="col-md-5">
+                    <div class="col-md-3">
                         <input type="text" name="keterangan" class="form-control form-control-sm"
-                               placeholder="Keterangan singkat (opsional)">
+                               placeholder="Keterangan (opsional)">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" name="biaya" class="form-control form-control-sm" min="0" step="1000"
+                               placeholder="Biaya Rp (opsional)">
                     </div>
                     <div class="col-md-2">
                         <button type="submit" class="btn btn-sm btn-primary w-100">Tambah</button>
                     </div>
                 </form>
+
+                <div class="form-text mt-2">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Kolom biaya bersifat opsional sebagai catatan referensi operasional servis dan tidak memengaruhi Laporan Operasional Non-Finansial.
+                </div>
             </div>
         </div>
     </div>

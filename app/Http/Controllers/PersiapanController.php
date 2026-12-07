@@ -58,6 +58,10 @@ class PersiapanController extends Controller
             'catatan' => ['nullable', 'string'],
             'jenis_tindakan_awal' => ['nullable', 'string', 'max:100'],
             'keterangan_awal' => ['nullable', 'string'],
+            'biaya_awal' => ['nullable', 'integer', 'min:0'],
+        ], [
+            'biaya_awal.integer' => 'Biaya tindakan awal harus berupa angka bulat.',
+            'biaya_awal.min' => 'Biaya tindakan awal tidak boleh bernilai negatif.',
         ]);
 
         $mobil = Mobil::with('status')->findOrFail($validated['mobil_id']);
@@ -80,6 +84,7 @@ class PersiapanController extends Controller
                     'persiapan_id' => $persiapan->id,
                     'jenis_tindakan' => $validated['jenis_tindakan_awal'],
                     'keterangan' => $validated['keterangan_awal'] ?? null,
+                    'biaya' => $validated['biaya_awal'] ?? null,
                 ]);
             }
 
@@ -108,7 +113,10 @@ class PersiapanController extends Controller
     {
         $persiapan->load(['mobil.merek', 'mobil.status', 'user', 'detail']);
 
-        return view('admin.persiapan.show', compact('persiapan'));
+        $adaBiaya = $persiapan->detail->whereNotNull('biaya')->isNotEmpty();
+        $totalBiaya = $persiapan->detail->sum('biaya');
+
+        return view('admin.persiapan.show', compact('persiapan', 'adaBiaya', 'totalBiaya'));
     }
 
     public function storeDetail(Request $request, PersiapanMobil $persiapan)
@@ -116,12 +124,17 @@ class PersiapanController extends Controller
         $validated = $request->validate([
             'jenis_tindakan' => ['required', 'string', 'max:100'],
             'keterangan' => ['nullable', 'string'],
+            'biaya' => ['nullable', 'integer', 'min:0'],
+        ], [
+            'biaya.integer' => 'Biaya harus berupa angka bulat (tanpa titik atau koma).',
+            'biaya.min' => 'Biaya tidak boleh bernilai negatif.',
         ]);
 
         DetailPersiapan::create([
             'persiapan_id' => $persiapan->id,
             'jenis_tindakan' => $validated['jenis_tindakan'],
             'keterangan' => $validated['keterangan'] ?? null,
+            'biaya' => $validated['biaya'] ?? null,
         ]);
 
         return back()->with('success', 'Item tindakan servis/persiapan berhasil ditambahkan.');

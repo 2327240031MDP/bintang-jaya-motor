@@ -12,7 +12,15 @@ class DetailPersiapan extends Model
         'persiapan_id',
         'jenis_tindakan',
         'keterangan',
+        'biaya',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'biaya' => 'integer',
+        ];
+    }
 
     public function persiapan()
     {

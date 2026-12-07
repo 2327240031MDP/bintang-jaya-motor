@@ -42,22 +42,28 @@
                 <div class="col-12">
                     <div class="fw-semibold small text-muted">Tindakan Awal (Opsional — bisa ditambah lagi di halaman kelola)</div>
                 </div>
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <label class="form-label">Jenis Tindakan</label>
                     <input type="text" name="jenis_tindakan_awal" class="form-control"
-                           placeholder="Contoh: Ganti Oli / Poles Bodi / Tune Up"
+                           placeholder="Contoh: Ganti Oli / Poles Bodi"
                            value="{{ old('jenis_tindakan_awal') }}">
                 </div>
-                <div class="col-md-7">
+                <div class="col-md-5">
                     <label class="form-label">Keterangan Tindakan</label>
                     <input type="text" name="keterangan_awal" class="form-control"
-                           placeholder="Keterangan non-finansial (tanpa biaya)"
+                           placeholder="Keterangan singkat tindakan (opsional)"
                            value="{{ old('keterangan_awal') }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Biaya (Rp) <span class="text-muted small">(Opsional)</span></label>
+                    <input type="number" name="biaya_awal" class="form-control" min="0" step="1000"
+                           placeholder="Contoh: 350000"
+                           value="{{ old('biaya_awal') }}">
                 </div>
             </div>
 
             <div class="mt-4">
-                <button type="submit" class="btn btn-primary">Simpan & Mulai Persiapan</button>
+                <button type="submit" class="btn btn-primary">Simpan &amp; Mulai Persiapan</button>
             </div>
         </form>
     </div>
