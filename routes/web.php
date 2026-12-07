@@ -15,9 +15,10 @@ use App\Http\Controllers\PersiapanController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// === FASE 4 & 5: HALAMAN PUBLIK (TANPA LOGIN) ===
+// === HALAMAN PUBLIK (TANPA LOGIN) ===
 Route::get('/', [KatalogController::class, 'index'])->name('katalog.index');
 Route::get('/katalog/{mobil}', [KatalogController::class, 'show'])->name('katalog.show');
+Route::get('/tentang-kami', [KatalogController::class, 'about'])->name('tentang');
 
 Route::get('/katalog/{mobil}/minat-beli', [FormulirController::class, 'createMinatBeli'])
     ->name('formulir.minat.create');
@@ -47,7 +48,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // === FASE 3A: INVENTARIS MOBIL ===
+    // === INVENTARIS MOBIL ===
     Route::get('/mobil', [MobilController::class, 'index'])->name('mobil.index');
     Route::get('/mobil/tambah', [MobilController::class, 'create'])->name('mobil.create');
     Route::post('/mobil', [MobilController::class, 'store'])->name('mobil.store');
@@ -58,7 +59,7 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('/mobil/{mobil}/foto', [MobilController::class, 'storeFoto'])->name('mobil.foto.store');
     Route::patch('/mobil/{mobil}/foto/{foto}/utama', [MobilController::class, 'setFotoUtama'])->name('mobil.foto.utama');
 
-    // === FASE 3B: SERVIS / PERSIAPAN MOBIL ===
+    // === SERVIS / PERSIAPAN MOBIL ===
     Route::get('/persiapan', [PersiapanController::class, 'index'])->name('persiapan.index');
     Route::get('/persiapan/tambah', [PersiapanController::class, 'create'])->name('persiapan.create');
     Route::post('/persiapan', [PersiapanController::class, 'store'])->name('persiapan.store');
@@ -66,17 +67,17 @@ Route::middleware(['auth', 'aktif'])->group(function () {
     Route::patch('/persiapan/{persiapan}/selesai', [PersiapanController::class, 'selesai'])->name('persiapan.selesai');
     Route::post('/persiapan/{persiapan}/detail', [PersiapanController::class, 'storeDetail'])->name('persiapan.detail.store');
 
-    // === FASE 3B: MOBIL KELUAR ===
+    // === MOBIL KELUAR ===
     Route::get('/mobil-keluar', [MobilKeluarController::class, 'index'])->name('mobil-keluar.index');
     Route::get('/mobil-keluar/tambah', [MobilKeluarController::class, 'create'])->name('mobil-keluar.create');
     Route::post('/mobil-keluar', [MobilKeluarController::class, 'store'])->name('mobil-keluar.store');
     Route::get('/mobil-keluar/{mobilKeluar}/edit', [MobilKeluarController::class, 'edit'])->name('mobil-keluar.edit');
     Route::put('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'update'])->name('mobil-keluar.update');
 
-    // === FASE 6: PANTAU AGING STOCK ===
+    // === PANTAU AGING STOCK ===
     Route::get('/aging-stock', [AgingStockController::class, 'index'])->name('aging-stock.index');
 
-    // === FASE 7: DATA MINAT & PENAWARAN ===
+    // === DATA MINAT & PENAWARAN ===
     Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
     Route::get('/pengajuan/{pengajuan}', [PengajuanController::class, 'show'])->name('pengajuan.show');
     Route::patch('/pengajuan/{pengajuan}/status', [PengajuanController::class, 'updateStatus'])->name('pengajuan.updateStatus');
@@ -92,10 +93,10 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::delete('/mobil-keluar/{mobilKeluar}', [MobilKeluarController::class, 'destroy'])->name('mobil-keluar.destroy');
         Route::delete('/pengajuan/{pengajuan}', [PengajuanController::class, 'destroy'])->name('pengajuan.destroy');
 
-        // === FASE 8: LAPORAN OPERASIONAL NON-FINANSIAL ===
+        // === LAPORAN OPERASIONAL NON-FINANSIAL ===
         Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 
-        // === FINISHING: DATA MASTER (MEREK & KATEGORI) ===
+        // === DATA MASTER (MEREK & KATEGORI) ===
         Route::get('/master-data', [MasterDataController::class, 'index'])->name('master.index');
         Route::post('/master-data/merek', [MasterDataController::class, 'storeMerek'])->name('master.merek.store');
         Route::put('/master-data/merek/{merek}', [MasterDataController::class, 'updateMerek'])->name('master.merek.update');
@@ -104,11 +105,11 @@ Route::middleware(['auth', 'aktif'])->group(function () {
         Route::put('/master-data/kategori/{kategori}', [MasterDataController::class, 'updateKategori'])->name('master.kategori.update');
         Route::delete('/master-data/kategori/{kategori}', [MasterDataController::class, 'destroyKategori'])->name('master.kategori.destroy');
 
-        // === FASE 6: PENGATURAN SISTEM ===
+        // === PENGATURAN SISTEM ===
         Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
         Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
 
-        // === FASE 9: KELOLA AKUN PENGGUNA ===
+        // === KELOLA AKUN PENGGUNA ===
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::get('/users/tambah', [UserController::class, 'create'])->name('users.create');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');

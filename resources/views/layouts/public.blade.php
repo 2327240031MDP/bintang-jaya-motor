@@ -105,6 +105,12 @@
                             <i class="bi bi-tag me-1"></i> Tawarkan Mobil Anda
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('tentang') ? 'active' : '' }}"
+                           href="{{ route('tentang') }}">
+                            <i class="bi bi-building me-1"></i> Tentang Kami
+                        </a>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
                     @auth
@@ -139,10 +145,13 @@
                         Jam Operasional: Senin – Sabtu, 08.00 – 17.00 WIB
                     </p>
                 </div>
-                <div class="col-md-5 text-md-end">
+                <div class="col-md-5 text-md-end d-flex flex-wrap justify-content-md-end gap-2">
+                    <a href="{{ route('tentang') }}" class="btn btn-outline-light btn-sm px-3">
+                        <i class="bi bi-info-circle me-1"></i> Tentang &amp; Kontak
+                    </a>
                     <a href="https://maps.app.goo.gl/e7JgpJ7GqUN1WwTT9" target="_blank" rel="noopener"
                        class="btn btn-outline-light btn-sm px-3">
-                        <i class="bi bi-map me-1"></i> Lihat Lokasi di Google Maps
+                        <i class="bi bi-map me-1"></i> Google Maps
                     </a>
                 </div>
             </div>
